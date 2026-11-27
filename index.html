@@ -22,37 +22,37 @@
 *{box-sizing:border-box}
 html,body{margin:0;height:100%}
 body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--encre);background:#d9ecee url(katia-preparation.jpg) 62% 20%/cover no-repeat;min-height:100dvh;display:grid;place-items:center start;padding:24px 24px 24px 6vw}
-.boite{width:min(430px,100%);padding:26px 24px 20px;border-radius:26px;background:rgba(255,255,255,.88);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 14px 40px rgba(20,60,70,.22);text-align:center}
-.surtitre{margin:0;font-size:14px;letter-spacing:.04em;color:var(--doux)}
-h1{margin:2px 0 4px;font-size:46px;line-height:1.05;color:var(--accent)}
-.choisir{margin:0 0 16px;font-size:15px;line-height:1.45;color:var(--doux)}
-.langues{display:grid;gap:10px}
-.langue{display:flex;align-items:center;gap:14px;width:100%;min-height:64px;padding:10px 16px;border:2px solid transparent;border-radius:16px;background:var(--accent);color:#fff;text-decoration:none;text-align:left;font-size:21px;font-weight:700;box-shadow:0 4px 12px rgba(31,111,120,.25);transition:transform .12s,background .12s}
-.langue:hover,.langue:focus-visible{background:#185a62;transform:translateY(-1px);outline:none;border-color:#ffd76a}
-.langue .code{flex:0 0 46px;height:46px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.18);font-size:15px;letter-spacing:.04em}
-.langue small{display:block;font-size:14px;font-weight:400;opacity:.9}
-.langue.bientot{background:#eef4f5;color:#7a8a8d;box-shadow:none;cursor:default;pointer-events:none}
-.langue.bientot .code{background:#dde8ea}
-.mention{margin:16px 0 0;font-size:12.5px;line-height:1.45;color:var(--doux)}
+.boite{width:min(420px,100%);padding:26px 22px 20px;border-radius:28px;background:rgba(255,255,255,.86);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 14px 40px rgba(20,60,70,.22);text-align:center}
+.surtitre{text-wrap:balance;margin:0;font-size:13px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--accent);line-height:1.45}
+h1{margin:4px 0 8px;font-size:64px;line-height:1;font-weight:800;color:#145e6b;letter-spacing:-.01em}
+.choisir{margin:0 0 18px;font-size:17px;font-weight:600;line-height:1.4;color:var(--encre)}
+.langues{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.langue{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:54px;padding:8px 10px;border-radius:999px;background:#176b7a;color:#fff;text-decoration:none;font-size:17px;font-weight:700;line-height:1.15;box-shadow:0 3px 10px rgba(23,107,122,.25);transition:background .15s,transform .15s}
+.langue:hover,.langue:focus-visible{background:#11545f;transform:translateY(-1px);outline:none}
+.langue:focus-visible{box-shadow:0 0 0 3px #ffd76a}
+.langue small{font-size:11.5px;font-weight:600;opacity:.85}
+.langue.bientot{background:#dfe9eb;color:#6f8285;box-shadow:none;cursor:default;pointer-events:none}
+.mention{text-wrap:balance;margin:16px 0 0;font-size:12px;line-height:1.45;color:var(--doux)}
 @media (max-width:760px){
   body{place-items:end center;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px));background-position:58% 12%}
   .boite{padding:18px 16px 14px}
-  h1{font-size:38px}
-  .langue{min-height:58px;font-size:19px}
+  h1{font-size:52px}
+  .choisir{font-size:16px}
+  .langue{min-height:52px;font-size:16px}
 }
-@media (max-height:620px) and (max-width:760px){h1{font-size:30px}.choisir{margin-bottom:10px}.langue{min-height:50px}.langue .code{flex-basis:38px;height:38px}}
+@media (max-height:620px) and (max-width:760px){h1{font-size:40px}.choisir{margin-bottom:10px}.langue{min-height:46px}}
 </style>
 </head>
 <body>
 <main class="boite">
   <p class="surtitre">Mieloma múltiplo · Multiples Myelom · Myélome multiple</p>
   <h1>Katia</h1>
-  <p class="choisir">Escolha a sua língua · Wählen Sie Ihre Sprache<br>Choisissez votre langue · Wielt Är Sprooch</p>
+  <p class="choisir">Escolha a sua língua<br>Wählen Sie Ihre Sprache<br>Choisissez votre langue<br>Wielt Är Sprooch</p>
   <nav class="langues" aria-label="Língua · Sprache · Langue · Sprooch">
-    <a class="langue" href="pt/" lang="pt" hreflang="pt"><span class="code">PT</span><span>Português<small>Começar</small></span></a>
-    <a class="langue" href="de/" lang="de" hreflang="de"><span class="code">DE</span><span>Deutsch<small>Beginnen</small></span></a>
-    <a class="langue" href="https://myelome-katia.netlify.app/" lang="fr" hreflang="fr"><span class="code">FR</span><span>Français<small>Commencer</small></span></a>
-    <span class="langue bientot" lang="lb" aria-disabled="true"><span class="code">LB</span><span>Lëtzebuergesch<small>Geschwënn verfügbar</small></span></span>
+    <a class="langue" href="pt/" lang="pt" hreflang="pt">Português</a>
+    <a class="langue" href="de/" lang="de" hreflang="de">Deutsch</a>
+    <a class="langue" href="https://myelome-katia.netlify.app/" lang="fr" hreflang="fr">Français</a>
+    <span class="langue bientot" lang="lb" aria-disabled="true">Lëtzebuergesch<small>Geschwënn</small></span>
   </nav>
   <p class="mention">Informação geral · Allgemeine Informationen · Information générale<br>Katia não substitui o médico · ersetzt keinen Arztbesuch · ne remplace pas le médecin.</p>
 </main>
