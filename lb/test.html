@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="lb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Katia LB – essai voix</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.45 "Segoe UI",system-ui,Arial,sans-serif;color:#1d2b2d;background:#eef4f5}
+main{max-width:980px;margin:0 auto;padding:14px}
+h1{margin:0 0 4px;font-size:22px;color:#176b7a}.sous{margin:0 0 12px;color:#5d6d70;font-size:14px}
+.zone{display:grid;grid-template-columns:1fr 340px;gap:14px}
+@media (max-width:760px){.zone{grid-template-columns:1fr}}
+.ecran{position:relative;aspect-ratio:16/10;border-radius:18px;overflow:hidden;background:#d9ecee url(katia-preparation.jpg) 60% 20%/cover}
+video{width:100%;height:100%;object-fit:cover;display:block}
+#image{position:absolute;right:10px;top:10px;width:46%;border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,.25);display:none}
+#texte{margin-top:8px;padding:10px 12px;min-height:70px;border-radius:12px;background:#fff;font-size:15px}
+#texte .dit{color:#176b7a;font-weight:600}
+.boutons{display:grid;gap:8px;align-content:start}
+button{min-height:48px;border:0;border-radius:999px;background:#176b7a;color:#fff;font:700 16px "Segoe UI",system-ui,Arial,sans-serif;cursor:pointer}
+button.second{background:#dfe9eb;color:#145e6b}button:disabled{opacity:.45;cursor:default}
+#etat{padding:8px 12px;border-radius:12px;background:#fff;font-size:14px}
+#journal{margin-top:12px;max-height:200px;overflow:auto;padding:8px 10px;border-radius:12px;background:#fff;font:12px/1.4 Consolas,monospace;white-space:pre-wrap}
+</style>
+</head>
+<body>
+<main>
+  <h1>Katia Lëtzebuergesch – essai voix</h1>
+  <p class="sous">Page de test : Katia dit les deux fichiers enregistrés (lb-s1 et lb-01). Fermez l'onglet ou touchez « Arrêter » après l'essai : la session Anam s'arrête.</p>
+  <div class="zone">
+    <div>
+      <div class="ecran"><video id="katia" autoplay playsinline></video><img id="image" src="visuels/A-01.jpg" alt=""></div>
+      <div id="texte">—</div>
+    </div>
+    <div class="boutons">
+      <div id="etat">Prêt. Touchez « 1. Lancer Katia ».</div>
+      <button id="lancer">1. Lancer Katia</button>
+      <button id="accueil" disabled>2. Katia dit l'accueil (lb-s1)</button>
+      <button id="rep1" disabled>3. Katia dit la réponse 1 (lb-01)</button>
+      <button id="arreter" class="second" disabled>Arrêter la session</button>
+      <button id="dl" class="second">Télécharger le journal</button>
+    </div>
+  </div>
+  <div id="journal"></div>
+</main>
+<script type="module">
+const $ = id => document.getElementById(id);
+const T0 = Date.now(), J = [];
+function noter(t) { const l = ((Date.now() - T0) / 1000).toFixed(1).padStart(6) + " s | " + t; J.push(l); $("journal").textContent = J.slice(-60).join("\n"); $("journal").scrollTop = 1e9; }
+function etat(t) { $("etat").textContent = t; }
+const TEXTES = {
+  "lb-s1": "Moien, ech sinn d'Katia. Ech sinn do, fir Iech am Alldag mam multiple Myelom ze begleeden. Tippt einfach op eng Fro um Bildschierm.",
+  "lb-01": "Dat multipelt Myelom ass e Kriibs vum Knochemark. Et charakteriséiert sech duerch eng onkontrolléiert Vermeierung vun anormale Plasmazellen, Zellen, déi normalerweis eis Antikierper produzéieren. Dës Zellen iwwerhuelen d'Knochemark, produzéieren ze vill vun engem anormale Protein, an huelen d'Plaz vun den Zellen an, déi d'Blutt maachen. Déi rout an déi wäiss Bluttkierperchen ginn dann erof."
+};
+noter("Katia LB essai 1 | " + navigator.userAgent);
+let client = null, flux = null, finParole = 0, minuteur = 0, fermeture = 0;
+let createClient = null, AnamEvent = null;
+for (const v of ["latest", "4.29.2"]) {
+  try { const m = await import("https://cdn.jsdelivr.net/npm/@anam-ai/js-sdk@" + v + "/+esm"); createClient = m.createClient; AnamEvent = m.AnamEvent; noter("SDK Anam " + v + " chargé"); break; } catch (e) { noter("SDK " + v + " indisponible : " + e.message); }
+}
+// lit un fichier WAV : renvoie { rate, canaux, bits, pcm (Uint8Array) }
+function lireWav(buf) {
+  const d = new DataView(buf), tag = o => String.fromCharCode(d.getUint8(o), d.getUint8(o + 1), d.getUint8(o + 2), d.getUint8(o + 3));
+  if (tag(0) !== "RIFF" || tag(8) !== "WAVE") throw new Error("pas un fichier WAV");
+  let o = 12, fmt = null;
+  while (o + 8 <= d.byteLength) {
+    const id = tag(o), n = d.getUint32(o + 4, true);
+    if (id === "fmt ") fmt = { format: d.getUint16(o + 8, true), canaux: d.getUint16(o + 10, true), rate: d.getUint32(o + 12, true), bits: d.getUint16(o + 22, true) };
+    if (id === "data") { if (!fmt) throw new Error("WAV sans format"); return Object.assign(fmt, { pcm: new Uint8Array(buf, o + 8, Math.min(n, d.byteLength - o - 8)) }); }
+    o += 8 + n + (n % 2);
+  }
+  throw new Error("WAV sans données");
+}
+function veille() { clearTimeout(fermeture); fermeture = setTimeout(() => { noter("4 min sans activité : session arrêtée (économie de crédits)"); arreter(); }, 240000); }
+async function lancer() {
+  if (!createClient) { etat("Le module Anam n'a pas pu être chargé."); return; }
+  $("lancer").disabled = true; etat("Connexion…"); veille();
+  let j;
+  try {
+    const r = await fetch("/.netlify/functions/anam-lb", { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" });
+    j = await r.json().catch(() => ({}));
+    noter("fonction anam-lb : HTTP " + r.status + (j.erreur ? " | erreur " + j.erreur + (j.statut ? " " + j.statut : "") + (j.message ? " | " + j.message : "") : " | jeton reçu"));
+    if (!j.sessionToken) {
+      etat(j.erreur === "cle-absente" ? "La variable ANAM_API_KEY manque dans Netlify (puis redéployer)." : j.erreur === "anam" ? "Anam a refusé la session (voir le journal)." : "Pas de jeton de session (voir le journal).");
+      $("lancer").disabled = false; return;
+    }
+  } catch (e) { noter("fonction anam-lb injoignable : " + e.message); etat("Fonction anam-lb injoignable."); $("lancer").disabled = false; return; }
+  try {
+    client = createClient(j.sessionToken, { disableInputAudio: true });
+    if (AnamEvent) {
+      const ev = (n, f) => { try { if (AnamEvent[n]) client.addListener(AnamEvent[n], f); } catch (e) {} };
+      ev("CONNECTION_ESTABLISHED", () => noter("ANAM connexion établie"));
+      ev("VIDEO_PLAY_STARTED", () => noter("ANAM vidéo lancée"));
+      ev("CONNECTION_CLOSED", (x) => { noter("ANAM connexion fermée " + (x ? JSON.stringify(x).slice(0, 120) : "")); fini(); });
+      ev("SERVER_WARNING", (x) => noter("ANAM avertissement " + JSON.stringify(x).slice(0, 160)));
+      ev("TALK_STREAM_INTERRUPTED", () => noter("ANAM parole interrompue"));
+    }
+    const t = Date.now();
+    await client.streamToVideoElement("katia");
+    noter("flux vidéo prêt en " + ((Date.now() - t) / 1000).toFixed(1) + " s");
+    if (typeof client.createAgentAudioInputStream !== "function") { noter("ERREUR : ce SDK n'a pas createAgentAudioInputStream"); etat("Le SDK Anam ne propose pas l'audio passthrough."); return; }
+    flux = client.createAgentAudioInputStream({ encoding: "pcm_s16le", sampleRate: 24000, channels: 1 });
+    noter("flux audio passthrough créé (pcm_s16le, 24000 Hz, mono)");
+    $("katia").muted = false;
+    etat("Katia est connectée. Touchez « 2 » puis « 3 ».");
+    $("accueil").disabled = $("rep1").disabled = $("arreter").disabled = false;
+  } catch (e) { noter("ERREUR connexion : " + (e && e.message)); etat("Erreur de connexion (voir le journal)."); $("lancer").disabled = false; }
+}
+async function dire(nom) {
+  if (!flux) return; veille();
+  if (Date.now() < finParole) { try { flux.endSequence(); client.interruptPersona && client.interruptPersona(); } catch (e) {} noter("parole précédente interrompue"); }
+  let w;
+  try { const r = await fetch("audio/" + nom + ".wav", { cache: "no-store" }); if (!r.ok) throw new Error("HTTP " + r.status); w = lireWav(await r.arrayBuffer()); }
+  catch (e) { noter("ERREUR fichier " + nom + " : " + e.message); etat("Fichier " + nom + " introuvable."); return; }
+  if (w.format !== 1 || w.bits !== 16 || w.canaux !== 1) { noter("ERREUR format " + nom + " : " + JSON.stringify({ format: w.format, bits: w.bits, canaux: w.canaux })); return; }
+  const duree = w.pcm.byteLength / 2 / w.rate;
+  noter("DIT " + nom + " | " + duree.toFixed(1) + " s | " + w.rate + " Hz");
+  $("image").style.display = nom === "lb-01" ? "block" : "none";
+  $("texte").innerHTML = '<span class="dit">' + TEXTES[nom].replace(/</g, "&lt;") + "</span>";
+  const TAILLE = 9600;   // 0,2 s de son par morceau ; Anam accepte plus vite que le temps réel
+  try {
+    for (let i = 0; i < w.pcm.byteLength; i += TAILLE) flux.sendAudioChunk(w.pcm.slice(i, Math.min(i + TAILLE, w.pcm.byteLength)));
+    flux.endSequence();
+    noter(nom + " envoyé à Anam (" + Math.ceil(w.pcm.byteLength / TAILLE) + " morceaux)");
+  } catch (e) { noter("ERREUR envoi " + nom + " : " + e.message); return; }
+  finParole = Date.now() + duree * 1000 + 600;
+  clearTimeout(minuteur); minuteur = setTimeout(() => { noter("fin prévue de " + nom); $("image").style.display = "none"; }, duree * 1000 + 600);
+}
+function fini() { flux = null; $("accueil").disabled = $("rep1").disabled = $("arreter").disabled = true; $("lancer").disabled = false; etat("Session arrêtée."); }
+function arreter() { clearTimeout(fermeture); try { client && client.stopStreaming && client.stopStreaming(); } catch (e) {} noter("session arrêtée"); fini(); }
+$("lancer").onclick = lancer;
+$("accueil").onclick = () => dire("lb-s1");
+$("rep1").onclick = () => dire("lb-01");
+$("arreter").onclick = arreter;
+$("dl").onclick = () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([J.join("\n")], { type: "text/plain;charset=utf-8" })); a.download = "katia-lb-journal.txt"; a.click(); };
+window.addEventListener("pagehide", () => { try { client && client.stopStreaming && client.stopStreaming(); } catch (e) {} });
+window.__katiaLB = { lireWav, dire, journal: () => J.slice() };
+</script>
+</body>
+</html>
