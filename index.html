@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="lb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Katia – Mieloma · Myelom · Myélome</title>
+<meta name="description" content="Katia, Ihre Begleiterin beim Multiplen Myelom · A Katia acompanha-o no mieloma múltiplo · Katia vous accompagne dans le myélome multiple.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://myeloma-lu.netlify.app/">
+<meta property="og:site_name" content="Katia">
+<meta property="og:title" content="Katia – Mieloma · Myelom · Myélome">
+<meta property="og:description" content="Português · Deutsch · Français · Lëtzebuergesch">
+<meta property="og:image" content="https://myeloma-lu.netlify.app/katia-partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://myeloma-lu.netlify.app/katia-partage.jpg">
+<link rel="icon" href="icone.png">
+<link rel="apple-touch-icon" href="icone.png">
+<style>
+:root{--accent:#1f6f78;--accent-clair:#e4f1f2;--encre:#1d2b2d;--doux:#5d6d70}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--encre);background:#d9ecee url(katia-preparation.jpg) 62% 20%/cover no-repeat;min-height:100dvh;display:grid;place-items:center start;padding:24px 24px 24px 6vw}
+.boite{width:min(430px,100%);padding:26px 24px 20px;border-radius:26px;background:rgba(255,255,255,.88);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 14px 40px rgba(20,60,70,.22);text-align:center}
+.surtitre{margin:0;font-size:14px;letter-spacing:.04em;color:var(--doux)}
+h1{margin:2px 0 4px;font-size:46px;line-height:1.05;color:var(--accent)}
+.choisir{margin:0 0 16px;font-size:15px;line-height:1.45;color:var(--doux)}
+.langues{display:grid;gap:10px}
+.langue{display:flex;align-items:center;gap:14px;width:100%;min-height:64px;padding:10px 16px;border:2px solid transparent;border-radius:16px;background:var(--accent);color:#fff;text-decoration:none;text-align:left;font-size:21px;font-weight:700;box-shadow:0 4px 12px rgba(31,111,120,.25);transition:transform .12s,background .12s}
+.langue:hover,.langue:focus-visible{background:#185a62;transform:translateY(-1px);outline:none;border-color:#ffd76a}
+.langue .code{flex:0 0 46px;height:46px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.18);font-size:15px;letter-spacing:.04em}
+.langue small{display:block;font-size:14px;font-weight:400;opacity:.9}
+.langue.bientot{background:#eef4f5;color:#7a8a8d;box-shadow:none;cursor:default;pointer-events:none}
+.langue.bientot .code{background:#dde8ea}
+.mention{margin:16px 0 0;font-size:12.5px;line-height:1.45;color:var(--doux)}
+@media (max-width:760px){
+  body{place-items:end center;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px));background-position:58% 12%}
+  .boite{padding:18px 16px 14px}
+  h1{font-size:38px}
+  .langue{min-height:58px;font-size:19px}
+}
+@media (max-height:620px) and (max-width:760px){h1{font-size:30px}.choisir{margin-bottom:10px}.langue{min-height:50px}.langue .code{flex-basis:38px;height:38px}}
+</style>
+</head>
+<body>
+<main class="boite">
+  <p class="surtitre">Mieloma múltiplo · Multiples Myelom · Myélome multiple</p>
+  <h1>Katia</h1>
+  <p class="choisir">Escolha a sua língua · Wählen Sie Ihre Sprache<br>Choisissez votre langue · Wielt Är Sprooch</p>
+  <nav class="langues" aria-label="Língua · Sprache · Langue · Sprooch">
+    <a class="langue" href="pt/" lang="pt" hreflang="pt"><span class="code">PT</span><span>Português<small>Começar</small></span></a>
+    <a class="langue" href="de/" lang="de" hreflang="de"><span class="code">DE</span><span>Deutsch<small>Beginnen</small></span></a>
+    <a class="langue" href="https://myelome-katia.netlify.app/" lang="fr" hreflang="fr"><span class="code">FR</span><span>Français<small>Commencer</small></span></a>
+    <span class="langue bientot" lang="lb" aria-disabled="true"><span class="code">LB</span><span>Lëtzebuergesch<small>Geschwënn verfügbar</small></span></span>
+  </nav>
+  <p class="mention">Informação geral · Allgemeine Informationen · Information générale<br>Katia não substitui o médico · ersetzt keinen Arztbesuch · ne remplace pas le médecin.</p>
+</main>
+</body>
+</html>

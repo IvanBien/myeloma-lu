@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wie kannst du mir helfen? Die Warnzeichen – Katia</title>
+<meta name="description" content="Multiples Myelom: die Zeichen, die Angehörige alarmieren sollten, wen sie anrufen sollen, und wie sie im Alltag helfen können.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Katia – Multiples Myelom">
+<meta property="og:title" content="Wie kannst du mir helfen? Die Warnzeichen">
+<meta property="og:description" content="Ein Merkblatt für Angehörige: die Warnzeichen, wen man anrufen soll, und wie man im Alltag helfen kann.">
+<meta property="og:image" content="https://myeloma-lu.netlify.app/de/proches-partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="de_DE">
+<meta name="robots" content="noindex">
+<link rel="icon" href="icone.png">
+<style>
+:root{--accent:#2b8089;--accent-fonce:#1f6f78;--accent-clair:#e4f1f2;--encre:#1d2b2d;--doux:#5d6d70;--orange:#c2601e;--orange-fonce:#8a3a0b;--orange-clair:#fdf1e7;--rouge:#b3261e;--fond:#f5f8f8}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--fond);color:var(--encre);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:16px;line-height:1.4;-webkit-text-size-adjust:100%}
+main{max-width:760px;margin:0 auto;padding:12px 14px 28px}
+.tete{position:relative;border-radius:22px;overflow:hidden;box-shadow:0 8px 26px rgba(31,111,120,.18);background:#e9e2da}
+.tete>img{display:block;width:100%;height:auto;aspect-ratio:16/8;object-fit:cover;object-position:50% 22%}
+.tete .marque{position:absolute;left:12px;bottom:12px;display:flex;align-items:center;gap:8px;padding:5px 12px 5px 5px;border-radius:999px;background:rgba(255,255,255,.92);font-size:13px;font-weight:700;color:var(--accent-fonce);box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.tete .marque img{width:28px;height:28px;aspect-ratio:auto;border-radius:50%}
+h1{margin:18px 2px 6px;font-size:clamp(27px,7.4vw,36px);line-height:1.1;letter-spacing:-.01em}
+.intro{margin:0 2px 16px;color:var(--doux);font-size:16.5px}
+/* qui appeler */
+.appels{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 16px}
+.appel{display:flex;align-items:center;gap:10px;min-height:88px;padding:10px 12px;border-radius:18px;text-decoration:none;color:#fff;box-shadow:0 6px 18px rgba(0,0,0,.12)}
+.appel img{flex:0 0 auto;width:56px;height:56px;border-radius:14px;background:#fff}
+.appel b{display:block;font-size:16px;line-height:1.15}
+.appel span{display:block;font-size:14px;font-weight:600;opacity:.95;margin-top:2px}
+.appel.equipe{background:var(--accent-fonce)}
+.appel.urgence{background:var(--rouge)}
+.appel.urgence span{font-size:22px;font-weight:900;letter-spacing:.02em}
+.appel.noter{background:#fff;color:var(--encre);border:2px dashed #9fb3b6;box-shadow:none}
+.appel.noter i{display:block;margin-top:14px;border-bottom:1.5px solid #9fb3b6;width:100%}
+.appel.noter div{flex:1}
+/* sections */
+section{margin:0 0 16px;padding:14px;border-radius:20px}
+section.alerte{background:var(--orange-clair);border:2px solid #f3cdae}
+section.aide{background:var(--accent-clair);border:2px solid #c6e2e4}
+h2{display:flex;align-items:center;gap:8px;margin:0 2px 12px;font-size:19px;line-height:1.2}
+h2 .pastille{flex:0 0 auto;width:12px;height:12px;border-radius:50%}
+.alerte h2{color:var(--orange-fonce)}.alerte .pastille{background:var(--orange)}
+.aide h2{color:var(--accent-fonce)}.aide .pastille{background:var(--accent)}
+.grille{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.carte{display:flex;flex-direction:column;align-items:center;text-align:center;padding:10px 8px 12px;border-radius:16px;background:#fff;box-shadow:0 3px 10px rgba(0,0,0,.06)}
+.carte img{width:76%;max-width:120px;height:auto;aspect-ratio:1;border-radius:12px;mix-blend-mode:multiply}
+.carte b{display:block;margin-top:6px;font-size:15.5px;line-height:1.2}
+.carte span{display:block;margin-top:3px;font-size:13px;line-height:1.3;color:var(--doux)}
+.alerte .carte b{color:var(--orange-fonce)}
+.aide .carte b{color:var(--accent-fonce)}
+.rappel112{margin:12px 2px 0;font-size:14px;font-weight:700;color:var(--rouge);text-align:center}
+@media (min-width:640px){
+  .alerte .grille{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .aide .grille{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .appel{min-height:96px}
+}
+.pied{margin:14px 4px 0;font-size:12.5px;color:var(--doux)}
+.apercu .actions{display:none!important}
+.apercu .tete{display:none}.apercu main{padding-top:10px}.apercu h1{font-size:24px;margin-top:4px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin:4px 0 0}
+.actions button,.actions a{flex:1 1 180px;padding:11px 14px;border:1.5px solid var(--accent);border-radius:999px;background:#fff;color:var(--accent-fonce);font:inherit;font-weight:700;font-size:15px;text-align:center;text-decoration:none;cursor:pointer}
+@media print{
+  @page{size:A4;margin:10mm}
+  body{background:#fff;font-size:12px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  main{max-width:none;padding:0}
+  .tete>img{aspect-ratio:16/4}
+  h1{margin-top:10px;font-size:26px}
+  .intro{font-size:13px;margin-bottom:10px}
+  .appels{grid-template-columns:1fr 1fr;margin-bottom:10px}
+  .appel{min-height:0;padding:7px 10px;box-shadow:none}
+  .appel img{width:40px;height:40px}
+  section{padding:10px;margin-bottom:10px;break-inside:avoid}
+  .alerte .grille{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .aide .grille{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .grille{gap:7px}
+  .carte{padding:6px 5px 8px;box-shadow:none}
+  .carte img{width:50%}
+  .aide .carte img{width:70%}
+  h2{font-size:15px;margin-bottom:8px}
+  .carte b{font-size:12px}.carte span{font-size:10.5px}
+  .actions{display:none}
+}
+</style>
+</head>
+<body>
+<main>
+  <div class="tete">
+    <img src="proches-tete.webp" alt="" width="1200" height="675">
+    <div class="marque"><img src="icone.png" alt="">Merkblatt für Angehörige · Katia</div>
+  </div>
+  <h1 id="titre">Wie können Sie Ihrem Angehörigen helfen?</h1>
+  <p class="intro" id="intro">Ihr Angehöriger lebt mit einem Multiplen Myelom. Ein Teil der Behandlung kann zu Hause stattfinden: Sie können helfen, die Warnzeichen rechtzeitig zu erkennen.</p>
+
+  <div class="appels">
+    <a class="appel equipe" id="appel" href="#" hidden><img src="proches-b-equipe.webp" alt=""><div><b>Das Behandlungsteam</b><span id="appel-num"></span></div></a>
+    <div class="appel noter" id="noter"><img src="proches-b-equipe.webp" alt=""><div><b>Das Behandlungsteam</b><i></i></div></div>
+    <a class="appel urgence" href="tel:112"><img src="proches-b-urgence.webp" alt=""><div><b>Notfall</b><span>112</span></div></a>
+  </div>
+
+  <section class="alerte">
+    <h2><span class="pastille"></span>Rufen Sie sofort das Behandlungsteam an, wenn Sie das bemerken:</h2>
+    <div class="grille">
+      <div class="carte"><img src="proches-a-fievre.webp" alt=""><b>Fieber</b><span>Vor allem über 38,5&nbsp;°C, Schüttelfrost, Husten, Zeichen einer Infektion</span></div>
+      <div class="carte"><img src="proches-a-saignement.webp" alt=""><b>Blutung</b><span>Starke Blutung, blaue Flecken ohne Stoß</span></div>
+      <div class="carte"><img src="proches-a-fourmis.webp" alt=""><b>Kribbeln</b><span>In den Händen oder Füßen, weniger Gefühl</span></div>
+      <div class="carte"><img src="proches-a-jambes.webp" alt=""><b>Schwache Beine</b><span>Schwäche in den Beinen, Mühe beim Gehen</span></div>
+      <div class="carte"><img src="proches-a-souffle.webp" alt=""><b>Atemnot</b><span>Schwer atmen, Schmerzen in der Brust oder in den Beinen</span></div>
+      <div class="carte"><img src="proches-a-fatigue.webp" alt=""><b>Starke Müdigkeit</b><span>Unwohlsein, ungewöhnliche Schläfrigkeit, Verwirrtheit</span></div>
+      <div class="carte"><img src="proches-a-ventre.webp" alt=""><b>Starke Schmerzen</b><span>Im Bauch, oder neue Schmerzen im Rücken oder in den Knochen</span></div>
+      <div class="carte"><img src="proches-a-urines.webp" alt=""><b>Wasserlassen</b><span>Viel häufiger oder viel mehr als sonst</span></div>
+    </div>
+    <p class="rappel112">Im Notfall: rufen Sie die 112 an.</p>
+  </section>
+
+  <section class="aide">
+    <h2><span class="pastille"></span>Im Alltag können Sie helfen</h2>
+    <div class="grille">
+      <div class="carte"><img src="proches-q-boire.webp" alt=""><b>Genug trinken</b><span>Ermutigen, über den Tag verteilt zu trinken: das schützt die Nieren</span></div>
+      <div class="carte"><img src="proches-q-ains.webp" alt=""><b>Keine Entzündungshemmer</b><span>Wie Ibuprofen: sie können die Nieren schädigen</span></div>
+      <div class="carte"><img src="proches-q-rhume.webp" alt=""><b>Ansteckung vermeiden</b><span>Nicht zu Besuch kommen mit einer Erkältung, Grippe oder einer anderen Infektion</span></div>
+      <div class="carte"><img src="proches-q-bouger.webp" alt=""><b>Zusammen bewegen</b><span>Sanft, zum Beispiel ein Spaziergang, und die schweren Lasten an seiner oder ihrer Stelle tragen</span></div>
+      <div class="carte"><img src="proches-q-repos.webp" alt=""><b>Ruhe respektieren</b><span>Bei den täglichen Aufgaben helfen</span></div>
+      <div class="carte"><img src="proches-q-parler.webp" alt=""><b>Darüber sprechen</b><span>Gemeinsam, und die Fragen für den Arzt notieren</span></div>
+    </div>
+  </section>
+
+  <div class="actions">
+    <button type="button" id="imprimer">🖨️ Drucken oder speichern</button>
+    <a href="./">Katia entdecken</a>
+  </div>
+  <p class="pied">Allgemeine Informationen aus der Informationsbroschüre zum Multiplen Myelom, die Katia verwendet. Sie ersetzen nicht den Rat des Arztes und des Behandlungsteams.</p>
+</main>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  if (q.get("apercu")) document.documentElement.classList.add("apercu");   // aperçu dans Katia : pas de boutons
+  var n = (q.get("n") || "").replace(/[^A-Za-zÀ-ÿ' -]/g, "").replace(/\s+/g, " ").trim().slice(0, 30);
+  var t = (q.get("t") || "").replace(/[^0-9+ ./-]/g, "").replace(/\s+/g, " ").trim().slice(0, 20);
+  if (n) {
+    n = n.charAt(0).toUpperCase() + n.slice(1);
+    document.getElementById("titre").textContent = "Wie können Sie " + n + " helfen?";
+    document.getElementById("intro").textContent = n + " lebt mit einem Multiplen Myelom. Ein Teil der Behandlung kann zu Hause stattfinden: Sie können helfen, die Warnzeichen rechtzeitig zu erkennen.";
+    document.title = "Wie können Sie " + n + " helfen? Die Warnzeichen";
+  }
+  if (t.replace(/\D/g, "").length >= 3) {
+    var a = document.getElementById("appel");
+    a.href = "tel:" + t.replace(/[^0-9+]/g, ""); a.hidden = false;
+    document.getElementById("appel-num").textContent = t;
+    document.getElementById("noter").hidden = true;
+  }
+  document.getElementById("imprimer").onclick = function () { window.print(); };
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Test SMS – Katia</title>
+<style>
+body{font:17px/1.45 system-ui,Arial,sans-serif;margin:0;background:#f5f2ec;color:#1f2d2a}
+main{max-width:460px;margin:0 auto;padding:24px 18px}
+h1{font-size:22px;color:#1f6f78;margin:0 0 6px}
+p{margin:0 0 16px;color:#5f6e69}
+label{display:block;font-weight:600;margin:14px 0 6px}
+input{width:100%;box-sizing:border-box;font-size:20px;padding:12px;border:1px solid #c9d3d1;border-radius:10px}
+button{width:100%;margin-top:18px;padding:15px;font-size:18px;font-weight:700;color:#fff;background:#1f6f78;border:0;border-radius:999px}
+button:disabled{opacity:.5}
+#res{margin-top:18px;padding:14px;border-radius:12px;background:#fff;white-space:pre-wrap;font-size:15px}
+.ok{border-left:5px solid #2a9d5c}.ko{border-left:5px solid #c0392b}
+</style>
+</head>
+<body>
+<main>
+  <h1>Test rapide du SMS</h1>
+  <p>Envoie tout de suite le SMS de Katia (comme pour une consultation demain), sans passer par l'avatar.</p>
+  <label for="tel">Numéro de portable</label>
+  <input id="tel" type="tel" inputmode="tel" placeholder="0470 12 34 56" autocomplete="tel">
+  <button id="go" type="button">Envoyer le SMS maintenant</button>
+  <div id="res" hidden></div>
+</main>
+<script>
+(function () {
+  var tel = document.getElementById("tel"), go = document.getElementById("go"), res = document.getElementById("res");
+  try { tel.value = localStorage.getItem("katiaTestTel") || ""; } catch (e) {}
+  function demain() { var d = new Date(Date.now() + 86400000); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+  function montrer(ok, t) { res.hidden = false; res.className = ok ? "ok" : "ko"; res.textContent = t; }
+  go.onclick = function () {
+    var n = tel.value.trim(); if (!n) { montrer(false, "Tape d'abord le numéro."); return; }
+    try { localStorage.setItem("katiaTestTel", n); } catch (e) {}
+    go.disabled = true; montrer(true, "Envoi en cours…");
+    var t0 = Date.now();
+    fetch("/.netlify/functions/rappel-sms", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ tel: n, date: demain() }) })
+      .then(function (r) { return r.json().catch(function () { return { erreur: "réponse illisible (HTTP " + r.status + ")" }; }); })
+      .then(function (j) {
+        var s = ((Date.now() - t0) / 1000).toFixed(1) + " s";
+        if (j && j.ok) montrer(true, "✓ Envoyé (" + s + ")" + (j.immediat ? " : le SMS arrive dans quelques secondes." : " : programmé pour " + new Date(j.envoi).toLocaleString("fr-BE") + "."));
+        else montrer(false, "✗ Refusé (" + s + ")\nErreur : " + ((j && j.erreur) || "?") + (j && j.code ? "\nCode Twilio : " + j.code : "") + (j && j.detail ? "\nTwilio dit : " + j.detail : "") +
+          (j && j.formats ? "\nFormat des valeurs dans Netlify : SID " + (j.formats.sid ? "OK" : "INCORRECT") + " · Token " + (j.formats.token ? "OK" : "INCORRECT") + " · Service " + (j.formats.service ? "OK" : "INCORRECT") : ""));
+      })
+      .catch(function () { montrer(false, "✗ Pas de connexion au serveur."); })
+      .then(function () { go.disabled = false; });
+  };
+})();
+</script>
+</body>
+</html>

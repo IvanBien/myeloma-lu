@@ -1,0 +1,3 @@
+# Katia 26 : effacement automatique, chaque heure, des SMS déjà envoyés (historique Twilio)
+[functions."effacer-sms"]
+  schedule = "@hourly"
