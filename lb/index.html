@@ -173,6 +173,21 @@ button.bouton.second,a.bouton.second{background:var(--accent-clair);color:var(--
   .theme img{width:84px;height:62px}
   .theme b{font-size:16px}
 }
+
+/* ===== LB 1.2 : Katia dans une fenêtre entre les questions et l'image (rien ne passe sur son visage) ===== */
+@media (min-width:761px) and (min-aspect-ratio:1/1){
+  body::before{display:block}
+  body.lance{background:transparent}
+  #app,body.droite #app{background:transparent}
+  #scene{left:calc(min(390px,31vw) + 44px);right:12px;top:12px;bottom:12px;transition:right .45s ease}
+  body.droite #scene{right:calc(clamp(320px,34vw,620px) + 44px)}
+  #katia{object-position:50% 25%}
+  #st,body.droite #st{left:12px;right:12px;bottom:14px}
+  #gauche{left:24px;top:60px;bottom:84px}
+  #ecrire{left:24px;bottom:24px}
+  #droite{right:24px;top:24px;max-height:calc(100% - 48px)}
+  #b-toutes{position:fixed;left:24px;top:14px}
+}
 </style>
 </head>
 <body>
@@ -217,7 +232,7 @@ button.bouton.second,a.bouton.second{background:var(--accent-clair);color:var(--
 <script type="module">
 const $ = id => document.getElementById(id);
 const D = window.KATIA_LB, PROEF = /[?&]proef=1/.test(location.search);
-const VERSION = "Katia LB 1.1";
+const VERSION = "Katia LB 1.2";
 const T0 = Date.now(), J = [];
 function noter(t) { const l = ((Date.now() - T0) / 1000).toFixed(1).padStart(6) + " s | " + t; J.push(l); if (!$("journal").hidden) $("journal").querySelector("pre").textContent = J.join("\n"); }
 noter(VERSION + (PROEF ? " | mode test sans Anam" : "") + " | " + navigator.userAgent);
