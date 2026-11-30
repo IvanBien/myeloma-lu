@@ -150,6 +150,8 @@ button.bouton.second,a.bouton.second{background:var(--accent-clair);color:var(--
 .alerte-b{box-shadow:0 6px 18px rgba(20,38,58,.15)}
 #b-toutes{position:absolute;left:12px;top:12px;z-index:6;padding:9px 16px;border:0;border-radius:999px;background:#fff;color:var(--encre);font-weight:700;font-size:14.5px;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.15)}
 #b-toutes:hover,#b-toutes:focus-visible{background:var(--accent-clair);outline:none}
+#b-toutes.actif{background:var(--accent);color:#fff}
+.groupe.tout-titre{background:var(--accent);color:#fff;font-size:13px}
 @media (min-width:761px) and (min-aspect-ratio:1/1){
   body::before{display:none}
   #app,body.droite #app{display:block;position:fixed;inset:0;padding:10px;background:var(--fond)}
@@ -232,7 +234,7 @@ button.bouton.second,a.bouton.second{background:var(--accent-clair);color:var(--
 <script type="module">
 const $ = id => document.getElementById(id);
 const D = window.KATIA_LB, PROEF = /[?&]proef=1/.test(location.search);
-const VERSION = "Katia LB 1.2";
+const VERSION = "Katia LB 1.3";
 const T0 = Date.now(), J = [];
 function noter(t) { const l = ((Date.now() - T0) / 1000).toFixed(1).padStart(6) + " s | " + t; J.push(l); if (!$("journal").hidden) $("journal").querySelector("pre").textContent = J.join("\n"); }
 noter(VERSION + (PROEF ? " | mode test sans Anam" : "") + " | " + navigator.userAgent);
@@ -249,7 +251,7 @@ let themeOuvert = null;
 function el(tag, cls, html) { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 function menu() {
-  themeOuvert = null;
+  themeOuvert = null; $("b-toutes").classList.remove("actif");
   $("g-titre").textContent = "Wat interesséiert Iech?"; $("g-sous").textContent = "Tippt op en Thema, oder schreift Är Fro.";
   const c = $("contenu"); c.innerHTML = "";
   for (const [k, t] of Object.entries(THEMES)) {
@@ -261,7 +263,7 @@ function menu() {
   const al = el("button", "alerte-b", "⚠️ Ech fille mech net gutt"); al.type = "button"; al.dataset.cle = "lb-s6"; al.onclick = () => repondre("lb-s6"); c.appendChild(al);
 }
 function ouvrirTheme(k, parler) {
-  const t = THEMES[k]; themeOuvert = k;
+  const t = THEMES[k]; themeOuvert = k; $("b-toutes").classList.remove("actif");
   $("g-titre").textContent = t.titre; $("g-sous").textContent = k === "alldag" ? "Tippt op eng Fro." : "Tippt op eng Fro, déi Iech interesséiert.";
   const c = $("contenu"); c.innerHTML = "";
   const r = el("button", "retour", "← D'Themen"); r.type = "button"; r.onclick = () => { menu(); noter("CLIC retour aux thèmes"); }; c.appendChild(r);
@@ -284,8 +286,11 @@ function toutes() {
   themeOuvert = "tout"; $("g-titre").textContent = "All d'Froen"; $("g-sous").textContent = "Tippt op eng Fro.";
   const c = $("contenu"); c.innerHTML = "";
   const r = el("button", "retour", "← D'Themen"); r.type = "button"; r.onclick = () => { menu(); noter("CLIC retour aux thèmes"); }; c.appendChild(r);
-  for (const [g, qs] of THEMES.comprendre.groupes) { c.appendChild(el("div", "groupe", esc(g))); for (const n of qs) c.appendChild(boutonQ(n)); }
+  // 1.3 : sur PC le titre du panneau est masqué → une étiquette bien visible, et « Am Alldag » en premier : on voit tout de suite que la liste a changé
+  c.appendChild(el("div", "groupe tout-titre", "📋 All d'Froen · 20"));
   c.appendChild(el("div", "groupe", "Am Alldag")); for (const [n] of THEMES.alldag.cartes) c.appendChild(boutonQ(n));
+  for (const [g, qs] of THEMES.comprendre.groupes) { c.appendChild(el("div", "groupe", esc(g))); for (const n of qs) c.appendChild(boutonQ(n)); }
+  c.scrollTop = 0; $("b-toutes").classList.add("actif");
   noter("CLIC toutes les questions");
 }
 function montrerFiche(k) {

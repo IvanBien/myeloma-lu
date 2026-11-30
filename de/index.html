@@ -3,7 +3,7 @@
 <head>
 <script>window.__anamMode = true;   /* Katia sur Anam (plus D-ID) */</script>
 <meta charset="utf-8">
-<script>/* un seul site, deux langues : la mémoire du navigateur (carnet, notes, SMS…) est séparée par langue */(function(){var P="de:";try{["getItem","setItem","removeItem"].forEach(function(m){var o=Storage.prototype[m];Storage.prototype[m]=function(k){var a=[].slice.call(arguments);if(typeof k==="string"&&/^katia/.test(k))a[0]=P+k;return o.apply(this,a);};});}catch(e){}})();</script>
+<script>/* un seul site, deux langues : la mémoire du navigateur (carnet, notes, SMS, reprise après pause…) est séparée par langue */(function(){var P="de:";try{["getItem","setItem","removeItem"].forEach(function(m){var o=Storage.prototype[m];Storage.prototype[m]=function(k){var a=[].slice.call(arguments);if(typeof k==="string"&&/^(katia|emma|julie)/.test(k))a[0]=P+k;return o.apply(this,a);};});}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=overlays-content">
 <title>Katia – Multiples Myelom</title>
 <meta name="description" content="Katia beantwoortet Ihre Fragen zum Multiplen Myelom und begleitet Sie im Alltag.">
@@ -972,7 +972,7 @@ var LANGUES = {"de": {"script": {"intro": ["Hallo, ich bin Katia. Ich bin da, um
 window.__emmaDemarrer = function (LANG) {
   "use strict";
   var L = LANGUES[LANG], T = L.textes;
-  var VERSION = "Katia DE 1.0";
+  var VERSION = "Katia DE 1.1";
   document.documentElement.lang = LANG;
   Array.prototype.forEach.call(document.querySelectorAll("[data-t]"), function (el) { el.textContent = T[el.getAttribute("data-t")]; });
   /* =====================================================================
