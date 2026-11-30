@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="lb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Katia – Multipelt Myelom</title>
+<meta name="description" content="Katia begleet Iech am Alldag mam multiple Myelom.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://myeloma-lu.netlify.app/lb/">
+<meta property="og:site_name" content="Katia">
+<meta property="og:title" content="Katia – Multipelt Myelom">
+<meta property="og:description" content="Katia begleet Iech am Alldag mam multiple Myelom.">
+<meta property="og:image" content="https://myeloma-lu.netlify.app/katia-partage.jpg">
+<meta property="og:locale" content="lb_LU">
+<link rel="icon" href="icone.png">
+<link rel="apple-touch-icon" href="icone.png">
+<style>
+:root{--fond:#f5f2ec;--encre:#1f2d2a;--doux:#5e6d69;--trait:#e2ddd3;--accent:#2b8089;--accent-fonce:#1f6f78;--accent-clair:#e4f1f2;--alerte:#b3261e}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--fond);color:var(--encre);font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+button,input{font-family:inherit}
+[hidden]{display:none!important}
+
+/* ---------- accueil ---------- */
+#accueil{position:fixed;inset:0;z-index:30;display:grid;place-items:center start;padding:24px 24px 24px 6vw;
+  background:linear-gradient(90deg,rgba(245,242,236,.55) 0%,rgba(245,242,236,.25) 30%,rgba(245,242,236,0) 55%),url("katia-preparation.jpg") 56% center/cover no-repeat}
+#accueil .boite{width:min(400px,100%);padding:26px 24px 20px;text-align:center;border-radius:26px;background:rgba(255,255,255,.84);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 18px 50px rgba(20,38,58,.22)}
+.surtitre{margin:0 0 2px;font-size:12.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+#accueil h1{margin:0 0 6px;font-size:clamp(46px,7vw,64px);line-height:1.05;letter-spacing:-.02em;color:var(--accent-fonce)}
+.accroche{margin:0 0 18px;font-size:18px;font-weight:600;line-height:1.35}
+.gros{display:block;width:100%;padding:15px 10px;border:0;border-radius:999px;background:var(--accent);color:#fff;font-size:19px;font-weight:700;cursor:pointer;box-shadow:0 8px 22px rgba(31,111,120,.32)}
+.gros:hover,.gros:focus-visible{background:var(--accent-fonce);outline:none}
+.autre-langue{display:inline-block;margin:10px 0 0;padding:8px 12px;font-size:15px;color:var(--accent-fonce);text-decoration:underline;text-underline-offset:3px}
+.mention{margin:10px 0 0;font-size:12px;line-height:1.4;color:var(--doux)}
+@media (max-width:760px),(max-aspect-ratio:1/1){
+  #accueil{place-items:end center;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px));
+    background:linear-gradient(180deg,rgba(245,242,236,0) 50%,rgba(245,242,236,.6) 100%),url("katia-preparation.jpg") 52% 18%/cover no-repeat}
+  #accueil .boite{padding:18px 18px 12px}
+  #accueil h1{font-size:46px}
+  .accroche{margin-bottom:14px;font-size:16px}
+}
+
+/* ---------- application ---------- */
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:#f5f2ec url(fond-salon.jpg) 14% 70%/cover no-repeat}
+#app{display:none;height:100dvh;padding:16px;gap:16px;grid-template-columns:min(380px,30vw) minmax(0,1fr) 0;grid-template-rows:minmax(0,1fr)}
+body.lance #app{display:grid}
+body.lance #accueil{display:none}
+body.droite #app{grid-template-columns:min(380px,30vw) minmax(0,1fr) clamp(320px,36vw,620px)}
+.carte{background:rgba(255,255,255,.96);border-radius:18px;box-shadow:0 12px 36px rgba(20,38,58,.2);min-height:0}
+
+/* Katia */
+#scene{position:relative;border-radius:22px;overflow:hidden;background:#e9e0d2 url(katia-preparation.jpg) 56% 30%/cover no-repeat;box-shadow:0 12px 36px rgba(31,45,42,.22)}
+#katia{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;opacity:0;transition:opacity .6s}
+body.video #katia{opacity:1}
+#st{position:absolute;left:12px;right:12px;bottom:12px;margin:0 auto;max-width:760px;padding:8px 14px;border-radius:12px;background:rgba(31,45,42,.78);color:#fff;
+  font-size:17px;line-height:1.35;text-align:center;opacity:0;transition:opacity .25s}
+#st.on{opacity:1}
+#prep{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:14px 20px;border-radius:16px;background:rgba(255,255,255,.9);font-weight:600;display:flex;gap:10px;align-items:center}
+#prep i{width:20px;height:20px;border-radius:50%;border:3px solid var(--accent-clair);border-top-color:var(--accent);animation:tourne 1s linear infinite}
+@keyframes tourne{to{transform:rotate(360deg)}}
+.coin{position:absolute;top:10px;width:38px;height:38px;border:0;border-radius:50%;background:rgba(255,255,255,.9);color:var(--accent-fonce);font-weight:700;font-size:17px;cursor:pointer;
+  display:grid;place-items:center;text-decoration:none;box-shadow:0 4px 12px rgba(0,0,0,.15)}
+#b-info{right:10px}#b-langue{right:56px}
+
+/* panneau de gauche */
+#gauche{display:flex;flex-direction:column;overflow:hidden}
+#gauche header{padding:16px 18px 10px}
+#gauche h2{margin:0;font-size:19px;color:var(--accent-fonce)}
+#gauche header p{margin:4px 0 0;font-size:13.5px;color:var(--doux);line-height:1.4}
+#contenu{flex:1;overflow-y:auto;padding:4px 12px 10px;-webkit-overflow-scrolling:touch}
+.theme{display:flex;gap:12px;align-items:center;width:100%;margin:0 0 10px;padding:8px;border:2px solid var(--accent-clair);border-radius:16px;background:#fff;text-align:left;cursor:pointer}
+.theme:hover,.theme:focus-visible{border-color:var(--accent);outline:none}
+.theme img{flex:0 0 auto;width:88px;height:66px;object-fit:cover;border-radius:10px}
+.theme b{display:block;font-size:16px;line-height:1.25;color:var(--encre)}
+.theme small{display:block;margin-top:3px;font-size:12.5px;line-height:1.35;color:var(--doux)}
+.theme.petit img{width:52px;height:46px}
+.theme .ico{flex:0 0 auto;width:52px;height:46px;border-radius:10px;display:grid;place-items:center;background:var(--accent-clair);font-size:22px}
+.alerte-b{display:block;width:100%;margin:4px 0 6px;padding:12px;border:0;border-radius:14px;background:#fbe9e7;color:var(--alerte);font-size:15.5px;font-weight:700;cursor:pointer;border:2px solid #f3c7c2}
+.alerte-b:hover,.alerte-b:focus-visible{background:#f8dcd8;outline:none}
+.groupe{margin:12px 4px 4px;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--accent)}
+.q{display:block;width:100%;margin:4px 0;padding:10px 12px;border:1px solid var(--trait);border-radius:12px;background:#fff;text-align:left;font-size:14.5px;line-height:1.35;color:var(--encre);cursor:pointer}
+.q:hover,.q:focus-visible{border-color:var(--accent);background:var(--accent-clair);outline:none}
+.q.vu{color:var(--doux)}
+.q.encours{border-color:var(--accent);background:var(--accent-clair);font-weight:600}
+.retour{display:inline-block;margin:6px 4px 10px;padding:6px 10px;border:0;border-radius:999px;background:var(--accent-clair);color:var(--accent-fonce);font-weight:700;font-size:13.5px;cursor:pointer}
+#ecrire{display:flex;gap:6px;padding:10px 12px 12px;border-top:1px solid var(--trait)}
+#ecrire input{flex:1;min-width:0;padding:11px 12px;border:1px solid #cfd8d6;border-radius:999px;font-size:15px}
+#ecrire input:focus{outline:2px solid var(--accent);border-color:transparent}
+#ecrire button{padding:0 16px;border:0;border-radius:999px;background:var(--accent);color:#fff;font-weight:700;font-size:15px;cursor:pointer}
+
+/* panneau de droite : image ou outil */
+#droite{position:relative;overflow-y:auto;padding:16px 16px 18px;display:none}
+body.droite #droite{display:block}
+#d-fermer{position:absolute;right:10px;top:10px;width:34px;height:34px;border:0;border-radius:50%;background:var(--accent-clair);color:var(--accent-fonce);font-size:20px;cursor:pointer;z-index:2}
+#d-image img{display:block;width:100%;border-radius:12px}
+#droite h3{margin:0 40px 6px 0;font-size:19px;color:var(--accent-fonce)}
+#droite .intro{margin:0 0 10px;font-size:13.5px;line-height:1.45;color:var(--doux)}
+.items{list-style:none;margin:0;padding:0}
+.items li{position:relative;margin:6px 0;padding:9px 10px 9px 36px;border-radius:12px;background:#f3f7f7;font-size:13.5px;line-height:1.4}
+.items li::before{content:"✓";position:absolute;left:10px;top:8px;width:18px;height:18px;border-radius:50%;background:var(--accent);color:#fff;font-size:11px;display:grid;place-items:center}
+.boite-alerte{margin:10px 0;padding:10px 12px;border-left:4px solid var(--alerte);border-radius:10px;background:#fdf1ef;font-size:13px;line-height:1.4;color:#5a1c17}
+.boite-alerte b{display:block;color:var(--alerte)}
+a.bouton,button.bouton{display:block;width:100%;margin:8px 0 0;padding:12px;border:0;border-radius:999px;background:var(--accent);color:#fff;font-weight:700;font-size:15px;text-align:center;text-decoration:none;cursor:pointer}
+button.bouton.second,a.bouton.second{background:var(--accent-clair);color:var(--accent-fonce)}
+.apercu{border:1px solid var(--trait);border-radius:14px;padding:12px;background:#fff}
+.apercu b.t{display:block;font-size:16px;color:var(--accent-fonce);margin-bottom:6px}
+.apercu ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.apercu li{display:flex;gap:6px;align-items:center;font-size:12.5px;line-height:1.25}
+.apercu li img{width:34px;height:34px;border-radius:8px;object-fit:cover}
+#p-nom{width:100%;margin:10px 0 0;padding:10px 12px;border:1px solid #cfd8d6;border-radius:12px;font-size:15px}
+.label{display:block;margin-top:10px;font-size:13px;font-weight:600}
+.cercle{width:170px;height:170px;margin:16px auto 8px;border-radius:50%;background:radial-gradient(circle,#bfe3e6 0%,#7cc3c9 60%,#2b8089 100%);transform:scale(.6);transition:transform 4s ease-in-out}
+.cercle.grand{transform:scale(1);transition-duration:4s}
+.cercle.petit{transform:scale(.6);transition-duration:6s}
+#r-etat{text-align:center;font-size:18px;font-weight:700;color:var(--accent-fonce);min-height:26px}
+
+/* journal */
+#journal{position:fixed;right:12px;bottom:12px;z-index:40;width:min(560px,calc(100vw - 24px));max-height:50vh;display:flex;flex-direction:column;background:#fff;border-radius:14px;box-shadow:0 12px 36px rgba(0,0,0,.25)}
+#journal pre{flex:1;margin:0;padding:10px;overflow:auto;font:11.5px/1.4 Consolas,monospace;white-space:pre-wrap}
+#journal div{display:flex;gap:6px;padding:8px}
+#journal button{flex:1;padding:8px;border:0;border-radius:999px;background:var(--accent-clair);color:var(--accent-fonce);font-weight:700;cursor:pointer}
+#pause{position:fixed;inset:0;z-index:35;display:grid;place-items:center;background:rgba(245,242,236,.7)}
+#pause .boite{width:min(360px,90vw);padding:22px;text-align:center;border-radius:22px;background:#fff;box-shadow:0 18px 50px rgba(20,38,58,.22)}
+#pause p{margin:0 0 14px;font-size:17px;font-weight:600}
+
+/* téléphone / tablette en portrait : Katia en haut, contenus en dessous, tout sur un écran */
+@media (max-width:760px),(max-aspect-ratio:1/1){
+  #app,body.droite #app{padding:10px;gap:10px;grid-template-columns:minmax(0,1fr);grid-template-rows:min(calc((100vw - 20px) * 9 / 16),40dvh) minmax(0,1fr)}
+  #scene{border-radius:18px}
+  #st{font-size:14.5px;padding:6px 10px;left:8px;right:8px;bottom:8px;max-height:4.2em;overflow:hidden}
+  body.droite #gauche{display:none}
+  #scene{grid-row:1;grid-column:1}
+  #gauche,#droite{grid-row:2;grid-column:1}
+  #gauche header{padding:12px 14px 6px}
+  #gauche h2{font-size:17px}
+  .theme img{width:72px;height:56px}
+  .coin{width:34px;height:34px;top:8px}#b-info{right:8px}#b-langue{right:48px}
+}
+</style>
+</head>
+<body>
+<section id="accueil" aria-label="Katia">
+  <div class="boite">
+    <p class="surtitre">Multipelt Myelom</p>
+    <h1>Katia</h1>
+    <p class="accroche">Är Begleederin am Alldag</p>
+    <button type="button" class="gros" id="ufanken">Ufänken</button>
+    <a class="autre-langue" href="../">🌐 Aner Sprooch</a>
+    <p class="mention">Katia gëtt allgemeng Informatiounen iwwer d'multipelt Myelom. Si ersetzt keen Dokter.</p>
+  </div>
+</section>
+
+<div id="app">
+  <aside id="gauche" class="carte" aria-label="Froen">
+    <header><h2 id="g-titre">Wat interesséiert Iech?</h2><p id="g-sous">Tippt op en Thema.</p></header>
+    <div id="contenu"></div>
+    <form id="ecrire" autocomplete="off"><input id="champ" type="text" placeholder="Schreift Är Fro…" aria-label="Schreift Är Fro"><button type="submit">Froen</button></form>
+  </aside>
+  <section id="scene" aria-label="Katia">
+    <video id="katia" autoplay playsinline></video>
+    <div id="prep"><i></i><span>D'Katia mécht sech prett…</span></div>
+    <a class="coin" id="b-langue" href="../" aria-label="Aner Sprooch">🌐</a>
+    <button type="button" class="coin" id="b-info" aria-label="Journal">i</button>
+    <p id="st" aria-live="polite"></p>
+  </section>
+  <aside id="droite" class="carte" aria-live="polite">
+    <button type="button" id="d-fermer" aria-label="Zoumaachen">&times;</button>
+    <div id="d-image" hidden><img alt=""></div>
+    <div id="d-fiche" hidden></div>
+    <div id="d-proches" hidden></div>
+    <div id="d-resp" hidden></div>
+  </aside>
+</div>
+
+<div id="pause" hidden><div class="boite"><p>D'Katia mécht eng Paus.</p><button type="button" class="gros" id="weider">Weiderfueren</button></div></div>
+<div id="journal" hidden><pre></pre><div><button type="button" id="j-dl">Eroflueden</button><button type="button" id="j-fermer">Zoumaachen</button></div></div>
+
+<script src="donnees.js"></script>
+<script type="module">
+const $ = id => document.getElementById(id);
+const D = window.KATIA_LB, PROEF = /[?&]proef=1/.test(location.search);
+const VERSION = "Katia LB 1.0";
+const T0 = Date.now(), J = [];
+function noter(t) { const l = ((Date.now() - T0) / 1000).toFixed(1).padStart(6) + " s | " + t; J.push(l); if (!$("journal").hidden) $("journal").querySelector("pre").textContent = J.join("\n"); }
+noter(VERSION + (PROEF ? " | mode test sans Anam" : "") + " | " + navigator.userAgent);
+
+/* ---------------- les thèmes et les questions ---------------- */
+const THEMES = {
+  comprendre: { titre: "D'Krankheet verstoen", sous: "Wat d'Myelom ass, d'Symptomer, d'Ënnersichungen an d'Behandlungen", img: "visuels/theme-comprendre.jpg", intro: "lb-s4",
+    groupes: [["D'Krankheet", ["01", "02", "03", "04"]], ["Symptomer a Komplikatiounen", ["05", "06", "07", "08"]], ["Diagnos a Stadien", ["09", "10", "11"]], ["D'Behandlungen", ["12", "13", "14", "15"]]] },
+  alldag: { titre: "Am Alldag", sous: "Middegkeet, Beweegung, Stress, an Är Famill", img: "visuels/theme-quotidien.jpg", intro: "lb-s5",
+    cartes: [["17", "visuels/E-01.jpg"], ["16", "proches-q-bouger.webp"], ["20", "visuels/exo-respirer.jpg"], ["19", "visuels/theme-proches.jpg"], ["18", "proches-b-urgence.webp"]] }
+};
+const vus = new Set(), introsDites = new Set();
+let themeOuvert = null;
+function el(tag, cls, html) { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+function menu() {
+  themeOuvert = null;
+  $("g-titre").textContent = "Wat interesséiert Iech?"; $("g-sous").textContent = "Tippt op en Thema, oder schreift Är Fro.";
+  const c = $("contenu"); c.innerHTML = "";
+  for (const [k, t] of Object.entries(THEMES)) {
+    const b = el("button", "theme", '<img src="' + t.img + '" alt=""><span><b>' + esc(t.titre) + "</b><small>" + esc(t.sous) + "</small></span>");
+    b.type = "button"; b.dataset.theme = k; b.onclick = () => ouvrirTheme(k, true); c.appendChild(b);
+  }
+  const conf = el("button", "theme petit", '<span class="ico">🔒</span><span><b>Ass dat vertraulech?</b><small>Wat mat Ären Donnéeë geschitt</small></span>');
+  conf.type = "button"; conf.dataset.cle = "lb-s2"; conf.onclick = () => repondre("lb-s2"); c.appendChild(conf);
+  const al = el("button", "alerte-b", "⚠️ Ech fille mech net gutt"); al.type = "button"; al.dataset.cle = "lb-s6"; al.onclick = () => repondre("lb-s6"); c.appendChild(al);
+}
+function ouvrirTheme(k, parler) {
+  const t = THEMES[k]; themeOuvert = k;
+  $("g-titre").textContent = t.titre; $("g-sous").textContent = k === "alldag" ? "Tippt op eng Fro." : "Tippt op eng Fro, déi Iech interesséiert.";
+  const c = $("contenu"); c.innerHTML = "";
+  const r = el("button", "retour", "← D'Themen"); r.type = "button"; r.onclick = () => { menu(); noter("CLIC retour aux thèmes"); }; c.appendChild(r);
+  if (t.groupes) for (const [g, qs] of t.groupes) { c.appendChild(el("div", "groupe", esc(g))); for (const n of qs) c.appendChild(boutonQ(n)); }
+  if (t.cartes) for (const [n, img] of t.cartes) { const b = boutonQ(n); b.className = "theme petit" + (vus.has("lb-" + n) ? " vu" : ""); b.innerHTML = '<img src="' + img + '" alt=""><span><b>' + esc(D.items["lb-" + n].q) + "</b></span>"; c.appendChild(b); }
+  noter("THÈME " + k);
+  if (parler && !introsDites.has(t.intro)) { introsDites.add(t.intro); dire(t.intro); }
+}
+function boutonQ(n) {
+  const k = "lb-" + n, b = el("button", "q" + (vus.has(k) ? " vu" : ""), esc(D.items[k].q));
+  b.type = "button"; b.dataset.cle = k; b.onclick = () => repondre(k); return b;
+}
+function marquer(k) { document.querySelectorAll("[data-cle]").forEach(b => b.classList.toggle("encours", b.dataset.cle === k)); }
+
+/* ---------------- panneau de droite ---------------- */
+function fermerDroite() { document.body.classList.remove("droite"); ["d-image", "d-fiche", "d-proches", "d-resp"].forEach(i => $(i).hidden = true); arreterRespiration(); }
+function ouvrir(id) { ["d-image", "d-fiche", "d-proches", "d-resp"].forEach(i => $(i).hidden = i !== id); document.body.classList.add("droite"); $("droite").scrollTop = 0; }
+function montrerImage(code) { $("d-image").querySelector("img").src = "visuels/" + code + ".jpg"; ouvrir("d-image"); noter("IMAGE " + code); }
+function montrerFiche(k) {
+  const f = D.fiches[k];
+  $("d-fiche").innerHTML = "<h3>" + esc(f.titre) + '</h3><p class="intro">' + esc(f.intro) + '</p><ul class="items">' + f.items.map(i => "<li>" + esc(i) + "</li>").join("") +
+    '</ul><div class="boite-alerte"><b>Wéini ruffen ech direkt mäin Dokter un?</b>' + esc(D.alerte) + '</div><a class="bouton" href="' + f.pdf + '" download>Fiche eroflueden (PDF)</a>';
+  $("d-fiche").querySelector("a").onclick = () => noter("CLIC PDF " + f.pdf);
+  ouvrir("d-fiche"); noter("FICHE " + k);
+}
+function lienProches() { const n = ($("p-nom") && $("p-nom").value || "").trim().replace(/[^A-Za-zÀ-ÖØ-öø-ÿ' -]/g, "").slice(0, 30); return location.origin + location.pathname.replace(/[^/]*$/, "") + "proches.html" + (n ? "?n=" + encodeURIComponent(n) : ""); }
+function montrerProches() {
+  const S = [["proches-a-fievre.webp", "Féiwer, Schüttelfrost"], ["proches-a-saignement.webp", "Blutung, blo Flecken"], ["proches-a-souffle.webp", "Otemnout"], ["proches-a-jambes.webp", "Schwaach Been"], ["proches-a-fatigue.webp", "Staark Middegkeet"], ["proches-a-fourmis.webp", "Kribbelen"]];
+  $("d-proches").innerHTML = "<h3>Eng Fiche fir Är Famill</h3><p class=\"intro\">Dat kréien Är Famill an Är Frënn: d'Zeechen, bei deenen se direkt den Dokter uruffen, a wéi se doheem hëllefe kënnen.</p>" +
+    '<div class="apercu"><b class="t">Wéi kanns de mir hëllefen?</b><ul>' + S.map(s => '<li><img src="' + s[0] + '" alt="">' + esc(s[1]) + "</li>").join("") + "</ul></div>" +
+    '<label class="label" for="p-nom">Äre Virnumm (fräiwëlleg)</label><input id="p-nom" type="text" maxlength="30" placeholder="z. B. Marie">' +
+    '<button type="button" class="bouton" id="p-wa">Per WhatsApp schécken</button><button type="button" class="bouton second" id="p-autre">Aner App / E-Mail…</button><a class="bouton second" id="p-voir" target="_blank" rel="noopener">Fiche ukucken</a>';
+  const msg = () => "Ech deele mat dir dës Fiche, déi ech mat der Katia gemaach hunn: d'Zeechen, bei deenen s de direkt den Dokter uriffs, a wéi s de mir doheem hëllefe kanns. Merci, datt s de do bass. " + lienProches();
+  $("p-voir").href = lienProches(); $("p-nom").oninput = () => { $("p-voir").href = lienProches(); };
+  $("p-wa").onclick = () => { noter("PARTAGE WhatsApp"); window.open("https://wa.me/?text=" + encodeURIComponent(msg()), "_blank", "noopener"); };
+  $("p-autre").onclick = async () => { noter("PARTAGE autre"); try { if (navigator.share) { await navigator.share({ title: "Wéi kanns de mir hëllefen?", text: msg() }); return; } } catch (e) { return; } location.href = "mailto:?subject=" + encodeURIComponent("Wéi kanns de mir hëllefen?") + "&body=" + encodeURIComponent(msg()); };
+  ouvrir("d-proches"); noter("FICHE proches");
+}
+let respT = 0;
+function montrerRespiration() {
+  $("d-resp").innerHTML = '<h3>Berouegend Otmung</h3><p class="intro">Follegt de Krees: otemt an, wann e méi grouss gëtt, an otemt lues aus, wann e méi kleng gëtt.</p><div class="cercle" id="r-cercle"></div><div id="r-etat"></div><button type="button" class="bouton second" id="r-nees">Nees ufänken</button>';
+  ouvrir("d-resp"); noter("OUTIL respiration");
+  const c = $("r-cercle"), e = $("r-etat"); let n = 0;
+  const cycle = () => { if ($("d-resp").hidden) return; c.className = "cercle grand"; e.textContent = "Otemt an…"; respT = setTimeout(() => { c.className = "cercle petit"; e.textContent = "Otemt aus…"; respT = setTimeout(() => { if (++n < 8) cycle(); else e.textContent = "Gutt gemaach."; }, 6000); }, 4000); };
+  arreterRespiration(); setTimeout(cycle, 300);
+  $("r-nees").onclick = () => { n = 0; arreterRespiration(); cycle(); noter("CLIC respiration recommencer"); };
+}
+function arreterRespiration() { clearTimeout(respT); }
+
+/* ---------------- la voix : Anam (audio passthrough) ou, en mode test, le navigateur ---------------- */
+let client = null, flux = null, connecte = false, enCours = null, jetonParole = 0, audioEl = null;
+const cacheAudio = {};
+function lireWav(buf) {
+  const d = new DataView(buf), tag = o => String.fromCharCode(d.getUint8(o), d.getUint8(o + 1), d.getUint8(o + 2), d.getUint8(o + 3));
+  if (tag(0) !== "RIFF" || tag(8) !== "WAVE") throw new Error("pas un WAV");
+  let o = 12, fmt = null;
+  while (o + 8 <= d.byteLength) { const id = tag(o), n = d.getUint32(o + 4, true);
+    if (id === "fmt ") fmt = { format: d.getUint16(o + 8, true), canaux: d.getUint16(o + 10, true), rate: d.getUint32(o + 12, true), bits: d.getUint16(o + 22, true) };
+    if (id === "data") return Object.assign(fmt || {}, { pcm: new Uint8Array(buf, o + 8, Math.min(n, d.byteLength - o - 8)) });
+    o += 8 + n + (n % 2); }
+  throw new Error("WAV sans données");
+}
+async function chargerAudio(k) {
+  if (cacheAudio[k] !== undefined) return cacheAudio[k];
+  try { const r = await fetch("audio/" + k + ".wav"); if (!r.ok) throw new Error("HTTP " + r.status); const buf = await r.arrayBuffer(); cacheAudio[k] = { buf, w: lireWav(buf) }; }
+  catch (e) { cacheAudio[k] = null; noter("AUDIO absent " + k + " (" + e.message + ") : sous-titres seuls"); }
+  return cacheAudio[k];
+}
+function interrompre() {
+  jetonParole++; clearTimeout(soustitreT); $("st").classList.remove("on");
+  if (audioEl) { try { audioEl.pause(); } catch (e) {} audioEl = null; }
+  if (flux && enCours) { try { flux.endSequence(); if (client.interruptPersona) client.interruptPersona(); } catch (e) {} }
+  enCours = null;
+}
+let soustitreT = 0;
+function sousTitres(it, jeton, quandPhrase) {
+  const dep = it.dep || it.ph.map((p, i) => it.ph.slice(0, i).join(" ").split(/\s+/).filter(Boolean).length / 2.4);
+  const t0 = performance.now();
+  const suivante = i => { if (jeton !== jetonParole) return; if (i >= it.ph.length) return;
+    $("st").textContent = it.ph[i]; $("st").classList.add("on"); if (quandPhrase) quandPhrase(i);
+    const prochain = i + 1 < it.ph.length ? dep[i + 1] * 1000 - (performance.now() - t0) : 0;
+    if (i + 1 < it.ph.length) soustitreT = setTimeout(() => suivante(i + 1), Math.max(0, prochain)); };
+  suivante(0);
+}
+// dit un enregistrement ; la promesse se résout à la fin (true) ou à l'interruption (false)
+async function dire(k, quandPhrase) {
+  const it = D.items[k]; if (!it) return false;
+  interrompre(); const jeton = jetonParole; enCours = k;
+  const a = await chargerAudio(k); if (jeton !== jetonParole) return false;
+  const duree = a ? a.w.pcm.byteLength / 2 / a.w.rate : (it.t.split(/\s+/).length / 2.4);
+  noter("DIT " + k + " | " + duree.toFixed(1) + " s" + (a ? "" : " (sans voix)"));
+  if (a && connecte && flux) {
+    try { const T = 9600; for (let i = 0; i < a.w.pcm.byteLength; i += T) flux.sendAudioChunk(a.w.pcm.slice(i, Math.min(i + T, a.w.pcm.byteLength))); flux.endSequence(); }
+    catch (e) { noter("ERREUR envoi Anam " + k + " : " + e.message); }
+  } else if (a) {
+    try { audioEl = new Audio(URL.createObjectURL(new Blob([a.buf], { type: "audio/wav" }))); await audioEl.play(); }
+    catch (e) { noter("lecture audio locale impossible : " + e.message); }
+  }
+  sousTitres(it, jeton, quandPhrase);
+  await new Promise(r => setTimeout(r, duree * 1000 + (connecte ? 700 : 250)));
+  if (jeton !== jetonParole) return false;
+  $("st").classList.remove("on"); enCours = null; return true;
+}
+
+/* ---------------- répondre à une question ---------------- */
+async function repondre(k, source) {
+  const it = D.items[k]; if (!it) return;
+  veille(); noter((source || "CLIC") + " " + k + " « " + it.q + " »"); vus.add(k); marquer(k);
+  if (/^lb-\d\d$/.test(k) && !themeOuvert) ouvrirTheme(Number(k.slice(3)) <= 15 ? "comprendre" : "alldag", false), marquer(k);
+  if (it.outil === "activite") montrerFiche("activite");
+  else if (it.outil === "proches") montrerProches();
+  else if (it.outil === "respiration") montrerRespiration();
+  else if (it.img) montrerImage(it.img);
+  else if (k !== "lb-s3") fermerDroite();
+  const derniere = it.ph.length - 1;
+  const fini = await dire(k, it.outil === "fatigue" ? (i => { if (i === derniere) montrerFiche("fatigue"); }) : null);
+  if (it.outil === "fatigue" && fini && $("d-fiche").hidden) montrerFiche("fatigue");
+  document.querySelectorAll("[data-cle='" + k + "']").forEach(b => b.classList.add("vu"));
+  if (fini && k !== "lb-s1" && k !== "lb-s4" && k !== "lb-s5") { await new Promise(r => setTimeout(r, 500)); if (!enCours) dire("lb-s3"); }
+}
+
+/* ---------------- question écrite : mots-clés en luxembourgeois, allemand, français, portugais ---------------- */
+const norm = t => String(t).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[’`´]/g, "'").replace(/\s+/g, " ").trim();
+const REGLES = [
+  ["lb-18", /\b(weini|wann|quand|quando)\b.*\b(dokter|arzt|medecin|medico|doktor)\b.*(ruff|ruf|appel|ligar|contact|mell)/],
+  ["lb-s6", /fill(en)? mech net gutt|fuhle mich (nicht|schlecht)|me sens (pas bien|mal)|nao me sinto bem|feiwer|fieber|fievre|febre|blutt(en|ung)|blute\b|bludden|saign|sangr|hemorrag|otemnout|atemnot|essouffl|souffle|falta de ar|broscht.*peng|brust.*schmerz|douleur.*poitrine|dor no peito|noutfall|notfall|urgence|urgencia|emergencia|\b112\b/],
+  ["lb-s8", /\b(ech hat|ech hunn|ech hu|ich habe|ich hatte|j'ai|jai|j ai|tenho|tive)\b.*(niewewierk|nebenwirk|effet|efeito|reaktioun|reaktion|reaction|reacao)/],
+  ["lb-s2", /vertraul|vertraulich|confiden|donnee|\bdaten\b|\bdados\b|privat|privee|privac|gespaich|gespeich|stocke|guarda|anonym/],
+  ["lb-03", /\b(firwat|wisou|warum|wieso|pourquoi|porque|por que)\b.*multip/],
+  ["lb-02", /plasmazell|plasmocyt|plasmocit|m-?protein|proteine m|proteina m|monoklon|monoclon/],
+  ["lb-10", /punktioun|punktion|ponction|puncao|biopsi/],
+  ["lb-14", /transplant|greffe|stammzell|souches|estaminai|autolog/],
+  ["lb-11", /stadi|stade|estadi|estagio|indolent|gammopath|gamapat|mgus|\bcrab\b/],
+  ["lb-12", /\b(direkt|sofort|tout de suite|immediatement|imediatamente|logo)\b.*(behandel|behandl|trait|tratar|tratament)|iwwerwaach|uberwach|surveill|vigilan/],
+  ["lb-15", /niewewierk|nebenwirk|effets? (secondaire|indesirable)|efeitos? secundario|iwwelzeg|ubelkeit|nausee|nausea|hoerausfall|haarausfall|chute des cheveux|queda de cabelo/],
+  ["lb-17", /midd|\bmud|\bmued|fatig|cansa|epuis|erschopf|\bmuede|energie|energia|mettesschlof|mittagsschlaf|sieste|\bsesta/],
+  ["lb-16", /\bsport|beweeg|beweg|aktivit|activit|atividad|spadseier|spazier|marche|caminh|schwamm|schwimm|natation|nadar|kierperlech|korperlich|physique|fisica/],
+  ["lb-20", /stress|angscht|\bangst|anxi|ansied|ansios|medo|\bpeur\b|panik|panique|panico|respir|otmen|otmung|otemt|\batem|calm|beroueg|beruhig|nervos|suerg|sorge|inquiet|preocup/],
+  ["lb-19", /famill|familie|famille|familia|entourage|proches|\bfrenn|freunde|\bamis\b|amigos|kanner|kinder|enfants|filhos|partner|conjoint|conjuge|mann\b|\bfra\b|\bfrau\b/],
+  ["lb-07", /\bnier|niere|\breins?\b|\brim\b|\brins\b|rénal|renal/],
+  ["lb-08", /infekt|infection|infec|erkaalt|erkalt|gripp|immun|imun|anticorps|antikierp|antikorp/],
+  ["lb-06", /schank|knach|knochen|\bos\b|ossos?\b|osseu|fraktur|fracture|bisphos|\breck\b|\bruck(en)?\b|\bdos\b|costas|ruckenschmerz/],
+  ["lb-09", /diagnos|ennersich|untersuch|\bexamen|\bexames?\b|analys|scanner|\bmrt\b|\birm\b|\bpet\b|bildgeb|imager/],
+  ["lb-04", /ursaach|ursache|\bcause|causa|risiko|risque|risco|ierflech|erblich|heredit|vererb|genetik|genetiq/],
+  ["lb-05", /sympt|sintoma|zeechen|anzeichen|signes/],
+  ["lb-13", /behandlung|behandel|traitement|tratament|medikament|medicament|chemo|therap|terapia|medecine/],
+  ["lb-01", /myelom|mielom|kriibs|krebs|cancer|maladie|krankheet|krankheit|doenca/]
+];
+function reconnaitre(t) { const x = norm(t); if (!x) return null; for (const [k, re] of REGLES) if (re.test(x)) return k; if (/^(merci|danke|obrigad|ok|jo|ja|oui|sim)\b/.test(x)) return "lb-s3"; return "lb-s7"; }
+$("ecrire").onsubmit = e => { e.preventDefault(); const t = $("champ").value.trim(); if (!t) return; $("champ").value = ""; $("champ").blur(); const k = reconnaitre(t); noter("ÉCRIT « " + t + " » → " + k); if (k === "lb-s7") { menu(); } repondre(k, "ÉCRIT"); };
+window.__katiaLB = { reconnaitre, repondre, journal: () => J.slice(), etat: () => ({ connecte, enCours, droite: document.body.classList.contains("droite"), theme: themeOuvert }) };
+
+/* ---------------- connexion à Anam ---------------- */
+let createClient = null, AnamEvent = null, fermeture = 0;
+async function chargerSdk() {
+  if (createClient) return true;
+  for (const v of ["latest", "4.29.2"]) { try { const m = await import("https://cdn.jsdelivr.net/npm/@anam-ai/js-sdk@" + v + "/+esm"); createClient = m.createClient; AnamEvent = m.AnamEvent; noter("SDK Anam " + v); return true; } catch (e) { noter("SDK " + v + " indisponible : " + e.message); } }
+  return false;
+}
+async function connecter() {
+  $("prep").hidden = false;
+  if (PROEF) { await new Promise(r => setTimeout(r, 400)); $("prep").hidden = true; return true; }
+  if (!(await chargerSdk())) { $("prep").hidden = true; return false; }
+  try {
+    const r = await fetch("/.netlify/functions/anam-lb", { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" });
+    const j = await r.json().catch(() => ({}));
+    noter("anam-lb HTTP " + r.status + (j.erreur ? " | " + j.erreur + (j.statut ? " " + j.statut : "") + (j.message ? " | " + j.message : "") : " | jeton reçu"));
+    if (!j.sessionToken) { $("prep").hidden = true; return false; }
+    client = createClient(j.sessionToken, { disableInputAudio: true });
+    if (AnamEvent && AnamEvent.CONNECTION_CLOSED) client.addListener(AnamEvent.CONNECTION_CLOSED, () => { noter("ANAM connexion fermée"); connecte = false; flux = null; document.body.classList.remove("video"); });
+    const t = Date.now(); await client.streamToVideoElement("katia");
+    flux = client.createAgentAudioInputStream({ encoding: "pcm_s16le", sampleRate: 24000, channels: 1 });
+    connecte = true; $("katia").muted = false; document.body.classList.add("video");
+    noter("ANAM prêt en " + ((Date.now() - t) / 1000).toFixed(1) + " s (audio passthrough)");
+  } catch (e) { noter("ERREUR Anam : " + (e && e.message)); connecte = false; }
+  $("prep").hidden = true; return connecte;
+}
+function veille() { clearTimeout(fermeture); if (!connecte) return; fermeture = setTimeout(() => { noter("3 min sans activité : pause (économie de crédits Anam)"); interrompre(); try { client.stopStreaming(); } catch (e) {} connecte = false; flux = null; document.body.classList.remove("video"); $("pause").hidden = false; }, 180000); }
+document.addEventListener("pointerdown", () => veille(), true);
+$("weider").onclick = async () => { $("pause").hidden = true; noter("CLIC Weiderfueren"); await connecter(); veille(); dire("lb-s3"); };
+$("ufanken").onclick = async () => {
+  document.body.classList.add("lance"); menu(); noter("CLIC Ufänken");
+  ["lb-s1", "lb-s3"].forEach(chargerAudio);
+  const ok = await connecter(); if (!ok && !PROEF) noter("Katia sans avatar : la voix passe par le navigateur");
+  veille(); dire("lb-s1");
+};
+$("d-fermer").onclick = () => { fermerDroite(); noter("CLIC fermer"); };
+$("b-info").onclick = () => { const j = $("journal"); j.hidden = !j.hidden; j.querySelector("pre").textContent = J.join("\n"); };
+$("j-fermer").onclick = () => { $("journal").hidden = true; };
+$("j-dl").onclick = () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([J.join("\n")], { type: "text/plain;charset=utf-8" })); a.download = "katia-lb-journal.txt"; a.click(); };
+window.addEventListener("pagehide", () => { try { client && client.stopStreaming(); } catch (e) {} });
+</script>
+</body>
+</html>
