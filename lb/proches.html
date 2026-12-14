@@ -158,5 +158,34 @@ h2 .pastille{flex:0 0 auto;width:12px;height:12px;border-radius:50%}
   document.getElementById("imprimer").onclick = function () { window.print(); };
 })();
 </script>
+<script>/* Suivi des démos (central, sur alice-mon-poids) : lien personnalisé (?pour= ou ?voor=) → alerte sur le téléphone d'Ivan quand la personne
+   touche l'écran pour la première fois (les antivirus de messagerie ouvrent les liens mais ne cliquent jamais), puis son parcours (boutons touchés).
+   Visiteurs sans nom : simples compteurs du jour. Rien en simulation ni avec &moi=1 (tests d'Ivan). */
+(function () { try {
+  var SITE = "katialu", API = "https://alice-mon-poids.netlify.app/api/vu";
+  var sp = new URLSearchParams(location.search), pour = (sp.get("pour") || sp.get("voor") || "").replace(/[^A-Za-zÀ-ÿ' -]/g, "").trim().slice(0, 30);
+  if (sp.has("simu") || sp.has("simulation") || sp.has("moi") || sp.has("proef") || /[?&](suivi|pause)=/.test(location.search)) return;
+  var anonyme = !pour, q = ["en", "de", "van", "pro", "langue"].filter(function (k) { return sp.has(k); }).map(function (k) { return sp.get(k) ? k + " " + sp.get(k) : k; }).join(" ").slice(0, 80);
+  var sid = Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 10), t0 = Date.now(), file = [], fini = false, commence = false, visible = false, derniere = "", nEtapes = 0;
+  function ajouter(k, x) { file.push({ t: Date.now() - t0, k: k, x: x || "" }); }
+  function envoyer(final) {
+    if (!file.length) return; var corps = JSON.stringify(anonyme ? { anonyme: 1, site: SITE, ev: file.splice(0) } : { s: sid, site: SITE, pour: pour, q: q, ev: file.splice(0) });
+    try { if (final && navigator.sendBeacon && navigator.sendBeacon(API, new Blob([corps], { type: "text/plain" }))) return; } catch (e) {}
+    try { fetch(API, { method: "POST", body: corps, keepalive: true, mode: "cors", headers: { "Content-Type": "text/plain" } }).catch(function () {}); } catch (e) {}
+  }
+  function texte(el) { var t = (el.getAttribute("aria-label") || el.innerText || el.textContent || el.title || el.alt || "").replace(/\s+/g, " ").trim(); return t.slice(0, 90); }
+  document.addEventListener("click", function (e) {
+    if (!e.isTrusted) return;
+    if (!commence) { commence = true; ajouter("commencer"); }
+    if (!anonyme && nEtapes < 40) { var el = e.target && e.target.closest && e.target.closest("button, a, [role=button], [onclick], .carte, .card, .langue, .theme, .chapitre, .question, li");
+      var t = el ? texte(el) : ""; if (t && t !== derniere) { derniere = t; nEtapes++; ajouter("etape", "👆 " + t); } }
+    envoyer();
+  }, true);
+  document.addEventListener("playing", function (e) { if (!visible && e.target && e.target.tagName === "VIDEO" && e.target.srcObject) { visible = true; ajouter("visible"); envoyer(); } }, true);
+  function quitter() { if (fini) return; fini = true; if (!anonyme) ajouter("fin"); envoyer(true); }
+  ajouter("ouvert"); setTimeout(envoyer, 300); setInterval(envoyer, anonyme ? 30000 : 15000);
+  window.addEventListener("pagehide", quitter);
+  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") { if (Date.now() - t0 > 20000) quitter(); else envoyer(true); } });
+} catch (e) {} })();</script>
 </body>
 </html>
